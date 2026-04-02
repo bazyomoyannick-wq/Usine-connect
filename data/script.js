@@ -13,18 +13,18 @@ function fetchData() {
 
         if (xhr.status === 200) {
             try {
-                const data = JSON.parse(xhr.responseText);
+            const data = JSON.parse(xhr.responseText);
 
-                console.log(" Data reçue :", data);
+            console.log(" Data reçue :", data);
 
-                displayData(data);
-                displayAlerts(data);
-                decideAction(data);
+            displayData(data);
+            displayAlerts(data);
+            decideAction(data);
 
-                status.textContent = " Données reçues";
+            status.textContent = " Données reçues";
             } catch (e) {
-                console.error(" Erreur JSON :", e);
-                status.textContent = " Erreur JSON";
+            console.error(" Erreur JSON :", e);
+            status.textContent = " Erreur JSON";
             }
         }
         else {
@@ -53,8 +53,8 @@ function displayData(data) {
 
     container.innerHTML = `
         <div class="col-md-4">
-            <div class="card p-3 shadow">
-                <h4> Température</h4>
+        <div class="card p-3 shadow">
+        <h4> Température</h4>
                 <p>${data.temperature ?? "--"} °C</p>
             </div>
         </div>
